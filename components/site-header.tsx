@@ -17,10 +17,13 @@ const NAV = [
 export function Logo() {
   return (
     <Link href="/" className="flex items-center gap-2 font-semibold tracking-tight text-foreground">
-      <span className="flex size-8 items-center justify-center rounded-md bg-primary text-primary-foreground">
+      <span className="bg-brand-gradient flex size-8 items-center justify-center rounded-lg text-primary-foreground shadow-[0_0_20px_-4px] shadow-primary/70">
         <FileSignature className="size-4" aria-hidden />
       </span>
-      EasyContract
+      <span>
+        EasyContract
+        <span className="ml-1.5 rounded border border-primary/30 bg-primary/10 px-1 py-px align-middle font-mono text-[10px] font-medium text-primary">2.0</span>
+      </span>
     </Link>
   )
 }

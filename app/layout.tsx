@@ -1,17 +1,17 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { IBM_Plex_Sans, JetBrains_Mono } from 'next/font/google'
+import { Geist, Geist_Mono } from 'next/font/google'
 import { Toaster } from 'sonner'
-import { SiteHeader } from '@/components/site-header'
+import { AppShell } from '@/components/app-shell/app-shell'
 import './globals.css'
 
-const plex = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-plex' })
-const jetbrains = JetBrains_Mono({ subsets: ['latin'], variable: '--font-jetbrains' })
+const geist = Geist({ subsets: ['latin'], variable: '--font-geist' })
+const geistMono = Geist_Mono({ subsets: ['latin'], variable: '--font-geist-mono' })
 
 export const metadata: Metadata = {
-  title: 'EasyContract — Tamper-Proof Digital Micro-Contracts',
+  title: 'EasyContract — AI-Powered Tamper-Proof Contracts',
   description:
-    'Turn informal WhatsApp deals into court-ready, tamper-proof digital contracts in 60 seconds. Biometric + ECDSA signing, hash-chained audit trails and BSA Section 63 certificates.',
+    'Turn informal WhatsApp deals into court-ready, tamper-proof digital contracts in 60 seconds. AI risk detection, statutory checks, biometric + ECDSA signing, and BSA Section 63 certificates.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -24,19 +24,19 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'light',
-  themeColor: '#0F172A',
+  colorScheme: 'dark',
+  themeColor: '#05080F',
   width: 'device-width',
   initialScale: 1,
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${plex.variable} ${jetbrains.variable} bg-background`}>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable} dark bg-background`}>
       <body className="min-h-dvh antialiased">
-        <SiteHeader />
-        {children}
-        <Toaster position="top-center" richColors closeButton />
+        <div className="ambient-backdrop" aria-hidden />
+        <AppShell>{children}</AppShell>
+        <Toaster position="top-center" theme="dark" richColors closeButton />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
